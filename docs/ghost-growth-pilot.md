@@ -1,7 +1,15 @@
 # Ghost Growth — 30-day founder-led pilot
 
 ## Offer and audience
-Target established local service businesses (initially fencing, remodeling, lawn care, detailing and other home services). Sell ongoing visibility and conversion improvement, not AI itself. Ghost Growth proposed pilot pricing: $497/month, subject to final scope and agreement; retain the existing website-build starting minimum and existing website/CRM terms until separately confirmed. Ghost Launch and Ghost Advisor remain complementary, not competing primary offers.
+Target established local service businesses (initially fencing, remodeling, lawn care, detailing and other home services). Sell ongoing visibility and conversion improvement, not AI itself. Ghost Growth is the flagship recurring offer. The following proposed starting prices are internal working assumptions, not published offers or billing changes.
+
+| Product | Proposed starting price | Role |
+| --- | ---: | --- |
+| Ghost Growth | $497/month | Recurring local visibility, conversion improvements and measurement; one business, agreed service area and scope. |
+| Ghost Launch | $1,000+ one-time | Website launch/redesign for clients who lack a usable conversion foundation; hand off to Growth where appropriate. |
+| Ghost Advisor | $997+ one-time | Focused strategy and operations assessment, prioritized recommendations and implementation roadmap. Quote larger engagements separately. |
+
+Do not bundle unlimited development, paid advertising, third-party fees or guaranteed rankings into Growth. Confirm commercial terms before publishing prices.
 
 ## Minimum repeatable delivery
 - Day 0: qualify owner, website, target geography/services, budget and consent for relevant property access.
@@ -17,6 +25,19 @@ Target established local service businesses (initially fencing, remodeling, lawn
 4. Direct interested prospects to the existing audit intake; qualify before quoting a scope.
 5. Record source, status, next action, budget fit, consent and any opt-out in the existing CRM; avoid duplicate outreach.
 6. On paid agreement, provision client workflow and run the delivery cycle above.
+
+## Onboarding and delivery automation backlog
+Use existing infrastructure first; do not purchase subscriptions or hire staff.
+
+| Stage | Automation candidate | Completion evidence |
+| --- | --- | --- |
+| Intake | Tag offer/source, validate required business/contact information, deduplicate and create a review task. | Correct CRM record and owner-visible source attribution from an approved test. |
+| Qualification | Produce a draft audit brief from public evidence; founder confirms fit, scope and next action. | Approved brief and documented prospect status. |
+| Onboarding | After an accepted agreement, generate a client-specific checklist for service area, website, listing and measurement access. | Consent and access verified; baseline recorded. |
+| Delivery | Generate a weekly prioritized queue and draft report from verified sources; founder approves client-facing changes. | Completed items, evidence, time spent and unresolved blockers. |
+| Renewal | Generate a monthly outcome summary and next-cycle priorities; flag stalled access or poor economics. | Founder-reviewed report, renewal status and next action. |
+
+Start with one pilot and one existing CRM workflow. Validate the intake before deploying billing or onboarding changes. Use no unattended external outreach, no new employees and no new paid tools.
 
 ## Pilot scorecard
 Track prospects reviewed, outreach approved/sent, replies, audit requests, qualified calls, paid subscriptions, gross MRR, time per client, direct costs, and retention. Initial hypotheses (not forecasts): 10 relevant prospects/week, 3 personalized audits/week, 2 qualified calls/week, 1 paid pilot in the first 30 days. Review weekly; if no meaningful response after 20 targeted contacts, change message/segment before increasing volume. No paid acquisition during pilot unless separately approved.
