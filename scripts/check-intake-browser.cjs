@@ -24,13 +24,23 @@ fs.mkdirSync(out, { recursive: true });
       page.on('pageerror', error => pageErrors.push(error.message));
       const sitemap = await (await context.request.get(`${base}/sitemap.xml`)).text();
       const article = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname).find(path => path.startsWith('/blog/'));
-      for (const path of ['/', '/services', '/work', '/start', article]) {
+      for (const path of ['/', '/for-growth', '/services', '/work', '/start', article]) {
         await page.goto(`${base}${path}`, { waitUntil: 'networkidle' });
         await page.locator('h1').first().waitFor();
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true, `horizontal overflow at ${path} ${viewport.width}`);
         await page.screenshot({ path: `${out}/${viewport.width}-${path === '/' ? 'home' : path.split('/').filter(Boolean).join('-')}.png`, fullPage: true });
         results.push({ width: viewport.width, path, title: await page.title(), horizontalOverflow: false });
       }
+      await page.goto(`${base}/`, { waitUntil: 'networkidle' });
+      const growthLink = page.getByRole('link', { name: 'Explore Ghost Growth', exact: true });
+      assert.equal(await growthLink.getAttribute('href'), '/for-growth');
+      await growthLink.click();
+      await page.getByRole('heading', { name: 'Get Found. Turn Interest Into Inquiries.', exact: true }).waitFor();
+      const auditLink = page.getByRole('link', { name: 'Request a free website audit', exact: true });
+      assert.equal(await auditLink.getAttribute('href'), '/start');
+      await auditLink.click();
+      await page.getByLabel('Full name (required)', { exact: true }).waitFor();
+      results.push({ width: viewport.width, funnel: 'home-to-growth-to-intake', passed: true });
       for (const offer of ['Ongoing growth support', 'One-time project', 'Recommend the best fit']) {
         await page.goto(`${base}/start`, { waitUntil: 'networkidle' });
         await page.getByLabel('Full name (required)', { exact: true }).fill('Ghost QA Example');
