@@ -47,25 +47,25 @@ const homepageFaqJsonLd = {
 
 const stageSolutions = [
   {
-    title: "Launch A Website That Builds Trust",
-    audience: "New Sites / Redesigns",
-    description: "For businesses that need a sharper online presence, clearer message, and better first impression.",
-    href: "/start",
-    cta: "Start Website Intake",
-  },
-  {
     title: "Ghost Growth",
-    audience: "Local Visibility / Ongoing Growth",
+    audience: "Flagship / Ongoing Growth",
     description: "A repeatable improvement cycle for local search visibility, website conversion, lead capture, and performance reporting.",
     href: "/for-growth",
     cta: "Explore Ghost Growth",
   },
   {
-    title: "Add Automation and AI Where It Saves Time",
-    audience: "Automation / AI Systems",
-    description: "Connect the website to intake, CRM, content, reporting, chat, and workflow automation.",
-    href: "/services",
-    cta: "Explore AI Capabilities",
+    title: "Ghost Launch",
+    audience: "Website Launch / Redesign",
+    description: "Build a stronger online presence and inquiry path with a website that is ready for ongoing growth.",
+    href: "/start",
+    cta: "Start Website Intake",
+  },
+  {
+    title: "Ghost Advisor",
+    audience: "Business Strategy / Advisory",
+    description: "Identify operational bottlenecks, prioritize improvements, and determine where automation or AI can create measurable value.",
+    href: "/start",
+    cta: "Discuss Advisory Needs",
   },
 ];
 
@@ -169,8 +169,8 @@ export default function Page() {
       <SectionWrapper
         id="segmentation"
         eyebrow="Where To Start"
-        title="Choose The Track That Matches What You Need Next"
-        description="Start simple with a website audit or go deeper into automation, AI, and custom systems when the business is ready."
+        title="Three Ways To Grow With Ghost"
+        description="Start with Ghost Growth for ongoing visibility and conversion improvements, Ghost Launch if you need a website, or Ghost Advisor for strategic guidance."
       >
         <div className="grid gap-5 lg:grid-cols-3">
           {stageSolutions.map((item) => (
