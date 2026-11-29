@@ -54,11 +54,11 @@ const stageSolutions = [
     cta: "Start Website Intake",
   },
   {
-    title: "Turn Visitors Into Calls, Leads, and Bookings",
-    audience: "Growth / Lead Generation",
-    description: "Improve the conversion path with stronger calls-to-action, forms, follow-up, and tracking.",
+    title: "Ghost Growth",
+    audience: "Local Visibility / Ongoing Growth",
+    description: "A repeatable improvement cycle for local search visibility, website conversion, lead capture, and performance reporting.",
     href: "/for-growth",
-    cta: "Explore Growth Systems",
+    cta: "Explore Ghost Growth",
   },
   {
     title: "Add Automation and AI Where It Saves Time",
