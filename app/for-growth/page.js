@@ -49,7 +49,6 @@ export default function ForGrowthPage() {
           </p>
         </div>
 
-
         <div className="mt-12 rounded-3xl border border-amber-300/30 bg-slate-950/70 p-6 sm:p-10">
           <p className="text-sm font-semibold uppercase tracking-widest text-amber-200">The Growth approach</p>
           <h2 className="mt-3 text-3xl font-bold text-white">A repeatable monthly improvement cycle</h2>
@@ -100,7 +99,7 @@ export default function ForGrowthPage() {
               label="Discuss Your Growth Project"
               className="inline-flex rounded-xl bg-amber-300 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-amber-200"
             >
-              Book Growth Strategy Call
+              Discuss Your Growth Project
             </TrackCTA>
           </div>
         </div>
