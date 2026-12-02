@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { siteConfig } from "@/lib/siteConfig";
 import { createLead } from "@/lib/leadsStore";
+import { hasDatabaseConfig } from "@/lib/postgres";
 
 export const runtime = "nodejs";
 
@@ -483,26 +484,29 @@ export async function POST(request) {
       return NextResponse.json({ error: "Missing required intake fields" }, { status: 400 });
     }
 
-    const lead = await createIntakeLead(payload);
-    const missionControl = await createMissionControlLead(payload).catch((error) => {
-      console.error("Mission Control lead creation failed", error);
+    // Never persist prospect contact details to the repository or ephemeral disk.
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
+      return NextResponse.json({ error: "Enter a valid email address" }, { status: 400 });
+    }
+    let lead = null;
+    if (hasDatabaseConfig()) {
+      try { lead = await createIntakeLead(payload); }
+      catch { console.error("Intake database persistence failed"); }
+    }
+    const missionControl = await createMissionControlLead(payload).catch(() => {
+      console.error("Mission Control lead creation failed");
       return { error: "Mission Control lead creation failed" };
     });
-    const email = payload.testMode ? { skipped: "test mode" } : await sendIntakeEmail(payload);
-    const confirmation = payload.testMode
-      ? { skipped: "test mode" }
-      : await sendConfirmationEmail(payload).catch((error) => {
-          console.error("Intake confirmation email failed", error);
-          return { error: "Confirmation email failed" };
-        });
-    const slack = payload.testMode
-      ? { skipped: "test mode" }
-      : await postIntakeToSlack(payload).catch((error) => {
-          console.error("Intake Slack notification failed", error);
-          return { error: "Slack notification failed" };
-        });
+    if (!lead?.id && !missionControl?.clientId) {
+      return NextResponse.json({ error: "Intake could not be saved. Please contact us directly." }, { status: 503 });
+    }
+    if (!payload.testMode) {
+      await sendIntakeEmail(payload).catch(() => console.error("Intake owner notification failed"));
+      await sendConfirmationEmail(payload).catch(() => console.error("Intake confirmation failed"));
+      await postIntakeToSlack(payload).catch(() => console.error("Intake Slack notification failed"));
+    }
+    return NextResponse.json({ success: true, testMode: payload.testMode, leadId: lead?.id || missionControl.clientId });
 
-    return NextResponse.json({ success: true, testMode: payload.testMode, leadId: lead.id, missionControl, email, confirmation, slack });
   } catch (error) {
     console.error("Intake submission failed", error);
     return NextResponse.json({ error: "Failed to submit intake" }, { status: 500 });
