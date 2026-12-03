@@ -1,9 +1,10 @@
 import Image from "next/image";
 import TrackCTA from "@/components/TrackCTA";
-import { portfolioProjects } from "@/lib/portfolioProjects";
+import { portfolioProjects, portfolioConcepts } from "@/lib/portfolioProjects";
 
-export default function PortfolioShowcase({ limit, compact = false }) {
-  const projects = typeof limit === "number" ? portfolioProjects.slice(0, limit) : portfolioProjects;
+export default function PortfolioShowcase({ limit, compact = false, concepts = false }) {
+  const source = concepts ? portfolioConcepts : portfolioProjects;
+  const projects = typeof limit === "number" ? source.slice(0, limit) : source;
 
   return (
     <div>
@@ -31,7 +32,7 @@ export default function PortfolioShowcase({ limit, compact = false }) {
                 rel="noopener noreferrer"
                 className="mt-4 inline-flex text-sm font-semibold text-amber-200 transition hover:text-amber-100"
               >
-                View live site
+                View website
               </a>
             </div>
           </article>

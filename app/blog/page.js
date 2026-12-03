@@ -186,14 +186,14 @@ export default function BlogIndex({ searchParams }) {
           </h3>
           <p className="mt-2 text-slate-600 dark:text-slate-300 max-w-xl mx-auto">
             We build custom AI agents, automation platforms, and data pipelines
-            for growth teams. Fixed fee. No retainer. Shipped in sprints.
+            for growth teams. Start with a discussion of the right scope, implementation and ongoing support.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <a
-              href="/contact#blueprint"
+              href="/start"
               className="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 transition-colors"
             >
-              Get a Free Blueprint
+              Request a Free Website Audit
             </a>
             <a
               href="/work"

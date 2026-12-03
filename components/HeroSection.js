@@ -11,9 +11,9 @@ const fadeUp = {
 };
 
 const heroStats = [
-  { label: "Live Builds", value: "8" },
-  { label: "Typical Launch Window", value: "2-8 weeks" },
-  { label: "Custom Fit", value: "100%" },
+  { label: "Website strategy", value: "Launch" },
+  { label: "Visibility & conversion", value: "Growth" },
+  { label: "Systems & operations", value: "Advisor" },
 ];
 
 export default function HeroSection() {
@@ -104,10 +104,10 @@ export default function HeroSection() {
               event="hero_view_case_studies"
               section="hero"
               placement="supporting"
-              label="View Case Studies"
+              label="View Portfolio"
               className="font-semibold text-amber-200/95 transition hover:text-amber-100"
             >
-              View Case Studies
+              View Portfolio
             </TrackCTA>
             <TrackCTA
               href="/process"

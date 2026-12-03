@@ -180,15 +180,14 @@ export default function PostPage({ params }) {
             Want us to build this for your team?
           </h3>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-            Ghost AI Solutions scopes, builds, and ships custom AI systems in fixed-fee sprints.
-            No retainers. Full ownership handoff.
+            Ghost AI Solutions scopes and builds systems around your business needs. We discuss implementation, ongoing support and advisory options before agreeing to the project.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <a
-              href="/contact#blueprint"
+              href="/start"
               className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 transition-colors"
             >
-              Get a Free Blueprint &rarr;
+              Request a Free Website Audit &rarr;
             </a>
           </div>
         </div>

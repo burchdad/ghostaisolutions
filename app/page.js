@@ -97,31 +97,21 @@ const capabilityCategories = [
   },
 ];
 
-const proofStats = [
-  { label: "Live Website Builds", value: "8" },
-  { label: "Average Implementation Window", value: "2-8 weeks" },
-  { label: "Custom Client Fit", value: "100%" },
-  { label: "Template-Only Builds", value: "0" },
-];
-
-const caseStudies = [
+const engagementExamples = [
   {
-    client: "Multi-Location Services Brand",
-    problem: "Lead response was fragmented across inboxes, calls, and field dispatch.",
-    solution: "Built a centralized qualification and routing system with automation and escalation controls.",
-    outcome: "Reduced lead response time by 43% and improved appointment conversion consistency.",
+    title: "Lead capture & follow-up",
+    challenge: "Inquiries scattered across inboxes, forms and calls.",
+    approach: "Map the intake and qualification steps, then route inquiries to the appropriate follow-up.",
   },
   {
-    client: "B2B Sales Organization",
-    problem: "Revenue team depended on manual multi-step follow-up and inconsistent CRM discipline.",
-    solution: "Implemented automated multi-step sales follow-up workflows tied to lifecycle stages.",
-    outcome: "Standardized follow-up execution and increased pipeline progression velocity.",
+    title: "Repeatable workflows",
+    challenge: "Manual processes and inconsistent task handoffs.",
+    approach: "Define lifecycle stages, triggers and exception handling before automating a workflow.",
   },
   {
-    client: "Enterprise Operations Team",
-    problem: "Executive reporting was spread across disconnected tools with delayed data visibility.",
-    solution: "Deployed a unified reporting layer integrating operations, revenue, and fulfillment data.",
-    outcome: "Centralized reporting across fragmented systems for faster executive decision-making.",
+    title: "Business reporting",
+    challenge: "Operational information spread across disconnected tools.",
+    approach: "Identify relevant inputs and reporting needs, then design a unified view around business decisions.",
   },
 ];
 
@@ -160,8 +150,8 @@ export default function Page() {
       <SectionWrapper
         id="recent-builds"
         eyebrow="Recent Builds"
-        title="Real Websites And Systems Already Shipped"
-        description="A few public examples of the websites, product surfaces, and digital experiences built through GhostAI Solutions."
+        title="Selected Client Website Work"
+        description="Explore public examples of client website work across technology services, home services and e-commerce."
       >
         <PortfolioShowcase limit={4} compact />
       </SectionWrapper>
@@ -241,25 +231,16 @@ export default function Page() {
 
       <SectionWrapper
         id="proof"
-        eyebrow="Proof"
-        title="Proof Should Be Visible, Not Just Claimed"
-        description="Visitors should be able to see the quality of the work quickly. These signals show delivery, range, and real project momentum."
+        eyebrow="Practical Applications"
+        title="What We Help You Improve"
+        description="Illustrative examples of the problems we help businesses solve. These are not client case studies or measured results."
       >
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {proofStats.map((stat) => (
-            <div key={stat.label} className="rounded-2xl border border-amber-300/20 bg-slate-950/70 p-5 text-center">
-              <p className="text-2xl font-bold text-amber-100">{stat.value}</p>
-              <p className="mt-2 text-xs uppercase tracking-[0.14em] text-slate-300">{stat.label}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
-          {caseStudies.map((item) => (
-            <article key={item.client} className="rounded-2xl border border-white/10 bg-slate-950/55 p-6 text-slate-200">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-200">{item.client}</p>
-              <p className="mt-4 text-sm"><span className="font-semibold text-white">Problem:</span> {item.problem}</p>
-              <p className="mt-2 text-sm"><span className="font-semibold text-white">Solution:</span> {item.solution}</p>
-              <p className="mt-2 text-sm"><span className="font-semibold text-white">Outcome:</span> {item.outcome}</p>
+        <div className="grid gap-5 md:grid-cols-3">
+          {engagementExamples.map((item) => (
+            <article key={item.title} className="rounded-2xl border border-white/10 bg-slate-950/55 p-6 text-slate-200">
+              <h3 className="text-lg font-semibold text-amber-200">{item.title}</h3>
+              <p className="mt-4 text-sm"><span className="font-semibold text-white">Challenge:</span> {item.challenge}</p>
+              <p className="mt-2 text-sm"><span className="font-semibold text-white">Approach:</span> {item.approach}</p>
             </article>
           ))}
         </div>
