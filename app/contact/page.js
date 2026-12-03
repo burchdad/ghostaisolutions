@@ -3,6 +3,8 @@ import TrackCTA from "@/components/TrackCTA";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Newsletter from "@/components/Newsletter";
 import QualificationIntake from "@/components/QualificationIntake";
+import WebsiteAudit from "@/components/WebsiteAudit";
+import { automaticAuditConfigured } from "@/lib/website-audit-quota.mjs";
 import { siteConfig } from "@/lib/siteConfig";
 import { BOOKING_URL } from "@/lib/constants";
 
@@ -41,8 +43,10 @@ export default function Contact() {
           </div>
 
           <div className="overflow-hidden rounded-2xl border bg-white p-0 shadow-sm dark:bg-ink">
+            <div className="p-6 pb-0"><WebsiteAudit automaticEnabled={automaticAuditConfigured()} /></div>
             {hasGoogleForm ? (
               <iframe
+                id="blueprint"
                 title="Contact form"
                 src={siteConfig.googleFormEmbedUrl}
                 width="100%"

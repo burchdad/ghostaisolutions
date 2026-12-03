@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { siteConfig } from "@/lib/siteConfig";
 import { createLead } from "@/lib/leadsStore";
+import { hasDatabaseConfig } from "@/lib/postgres";
+import { explicitSmsConsent, publicTestModeRequested, persistPublicIntake } from "@/lib/public-intake.mjs";
 
 export const runtime = "nodejs";
 
@@ -61,7 +63,7 @@ function normalizePayload(body = {}) {
     name: clean(body.name, 160),
     email: clean(body.email, 240),
     phone: clean(body.phone, 80),
-    smsConsent: Boolean(body.smsConsent),
+    smsConsent: explicitSmsConsent(body.smsConsent),
     company: clean(body.company, 180),
     industry: clean(body.industry, 180),
     websiteUrl: clean(body.websiteUrl, 500),
@@ -83,7 +85,7 @@ function normalizePayload(body = {}) {
     budget: clean(body.budget, 80),
     timeline: clean(body.timeline, 80),
     highIntent: Boolean(body.highIntent),
-    testMode: Boolean(body.testMode),
+    testMode: false,
     submittedAt: new Date().toISOString(),
   };
 
@@ -271,6 +273,7 @@ async function createMissionControlLead(payload) {
 
   const response = await fetch(url, {
     method: "POST",
+    signal: AbortSignal.timeout(8000),
     headers,
     body: JSON.stringify(body),
   });
@@ -307,6 +310,7 @@ async function sendIntakeEmail(payload) {
 
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
+    signal: AbortSignal.timeout(8000),
     headers: {
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
@@ -373,6 +377,7 @@ async function sendConfirmationEmail(payload) {
 
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
+    signal: AbortSignal.timeout(8000),
     headers: {
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
@@ -439,6 +444,7 @@ async function postIntakeToSlack(payload) {
   if (botToken && channel) {
     const response = await fetch("https://slack.com/api/chat.postMessage", {
       method: "POST",
+      signal: AbortSignal.timeout(8000),
       headers: {
         Authorization: `Bearer ${botToken}`,
         "Content-Type": "application/json",
@@ -459,6 +465,7 @@ async function postIntakeToSlack(payload) {
 
   const response = await fetch(webhook, {
     method: "POST",
+    signal: AbortSignal.timeout(8000),
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(message),
   });
@@ -473,38 +480,43 @@ async function postIntakeToSlack(payload) {
 
 export async function POST(request) {
   try {
-    const body = await request.json();
-    const payload = normalizePayload(body);
-    if (request.headers.get("x-ghost-test-mode") === "true") {
-      payload.testMode = true;
+    let body;
+    try { body = await request.json(); } catch {
+      return NextResponse.json({ error: "Invalid intake request" }, { status: 400 });
     }
-
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return NextResponse.json({ error: "Invalid intake request" }, { status: 400 });
+    }
+    // Test requests use isolated fixtures, never the public production endpoint.
+    if (publicTestModeRequested(body, request.headers)) {
+      return NextResponse.json({ error: "Public test submissions are not accepted" }, { status: 400 });
+    }
+    const payload = normalizePayload(body);
     if (!payload.name || !payload.email || !payload.primaryNeed || !payload.offerPath || !payload.desiredOutcome) {
       return NextResponse.json({ error: "Missing required intake fields" }, { status: 400 });
     }
-
-    const lead = await createIntakeLead(payload);
-    const missionControl = await createMissionControlLead(payload).catch((error) => {
-      console.error("Mission Control lead creation failed", error);
-      return { error: "Mission Control lead creation failed" };
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
+      return NextResponse.json({ error: "Enter a valid email address" }, { status: 400 });
+    }
+    // A durable local database write must succeed first. An unverified
+    // downstream client ID cannot establish persistence. No disk/GitHub fallback.
+    const receipt = await persistPublicIntake(payload, {
+      databaseConfigured: hasDatabaseConfig,
+      save: createIntakeLead,
+      handoffs: [
+        ["Mission Control", createMissionControlLead],
+        ["owner notification", sendIntakeEmail],
+        ["confirmation", sendConfirmationEmail],
+        ["Slack", postIntakeToSlack],
+      ],
+      onFailure: name => console.error("Intake delivery failed:", name),
     });
-    const email = payload.testMode ? { skipped: "test mode" } : await sendIntakeEmail(payload);
-    const confirmation = payload.testMode
-      ? { skipped: "test mode" }
-      : await sendConfirmationEmail(payload).catch((error) => {
-          console.error("Intake confirmation email failed", error);
-          return { error: "Confirmation email failed" };
-        });
-    const slack = payload.testMode
-      ? { skipped: "test mode" }
-      : await postIntakeToSlack(payload).catch((error) => {
-          console.error("Intake Slack notification failed", error);
-          return { error: "Slack notification failed" };
-        });
-
-    return NextResponse.json({ success: true, testMode: payload.testMode, leadId: lead.id, missionControl, email, confirmation, slack });
-  } catch (error) {
-    console.error("Intake submission failed", error);
+    if (!receipt) {
+      return NextResponse.json({ error: "Intake could not be saved. Please contact us directly." }, { status: 503 });
+    }
+    return NextResponse.json({ success: true, leadId: receipt.leadId });
+  } catch {
+    console.error("Intake submission failed");
     return NextResponse.json({ error: "Failed to submit intake" }, { status: 500 });
   }
 }
