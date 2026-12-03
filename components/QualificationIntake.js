@@ -296,7 +296,8 @@ export default function QualificationIntake({ supportEmail }) {
         body: JSON.stringify(payload),
       });
 
-      if (!response.ok) throw new Error("Submission failed");
+      const receipt = await response.json();
+      if (!response.ok || receipt?.success !== true || !receipt?.leadId) throw new Error("Submission failed");
 
       setSubmitted(true);
       setForm(initialForm);
@@ -627,7 +628,7 @@ export default function QualificationIntake({ supportEmail }) {
           </div>
 
           {submitError ? (
-            <p className="mt-4 text-xs text-red-200">{submitError}</p>
+            <p role="alert" className="mt-4 text-xs text-red-200">{submitError}</p>
           ) : null}
         </div>
       </div>
