@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { track } from "@vercel/analytics";
 import { emitGhostPulseBurst } from "@/lib/ghostAvatarSignals";
 
@@ -10,7 +9,7 @@ const CATEGORY_COPY = {
   },
   automation: {
     headline: "This type of automation is exactly what we build.",
-    sub: "We scope, build, and hand off systems that eliminate the manual work described above. Fixed-fee, no retainer.",
+    sub: "We scope automation around your actual workflow and discuss the appropriate build, ongoing support, or advisory engagement.",
   },
   tools: {
     headline: "We evaluate and integrate these tools for growth teams.",
@@ -44,10 +43,10 @@ export default function BlogServiceCTA({ category = "ai-agents" }) {
       </p>
       <div className="mt-5 flex flex-wrap gap-3">
         <button
-          onClick={() => handleClick("Get a Free Blueprint", "/contact#blueprint")}
+          onClick={() => handleClick("Request a Free Website Audit", "/start")}
           className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 transition-colors"
         >
-          Get a Free Blueprint
+          Request a Free Website Audit
         </button>
         <button
           onClick={() => handleClick("See Our Work", "/work")}

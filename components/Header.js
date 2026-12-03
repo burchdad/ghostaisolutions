@@ -29,7 +29,7 @@ export default function Header() {
     {
       label: "Work",
       links: [
-        { href: "/work", label: "Case Studies" },
+        { href: "/work", label: "Portfolio" },
         { href: "/demo", label: "Demos" },
       ],
     },
