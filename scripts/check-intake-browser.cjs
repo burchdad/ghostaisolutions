@@ -35,7 +35,7 @@ fs.mkdirSync(out, { recursive: true });
       const growthLink = page.getByRole('link', { name: 'Explore Ghost Growth', exact: true });
       assert.equal(await growthLink.getAttribute('href'), '/for-growth');
       await growthLink.click();
-      await page.getByRole('heading', { name: 'Get Found. Turn Interest Into Inquiries.', exact: true }).waitFor();
+      await page.getByRole('heading', { name: 'Local SEO for Tyler & East Texas Businesses', exact: true }).waitFor();
       const auditLink = page.getByRole('link', { name: 'Request a free website audit', exact: true });
       assert.equal(await auditLink.getAttribute('href'), '/start');
       await auditLink.click();
