@@ -4,8 +4,8 @@ import TrackCTA from "@/components/TrackCTA";
 import { siteConfig } from "@/lib/siteConfig";
 
 export const metadata = pageMetadata("/services", {
-  title: "Capabilities - Ghost AI Solutions",
-  description: "Website, automation, AI, voice, data intelligence, and custom platform capabilities from Ghost AI Solutions.",
+  title: "Website Design, Local SEO & Automation | Ghost AI Solutions",
+  description: "Website design, local SEO, lead capture, and custom automation for Tyler and East Texas businesses.",
 });
 
 export default function ServicesPage() {
@@ -27,6 +27,7 @@ export default function ServicesPage() {
     },
     serviceType: [
       "Website Design and Development",
+      "Local SEO",
       "Lead Funnel Development",
       "AI Infrastructure",
       "Operational Automation",
@@ -44,6 +45,12 @@ export default function ServicesPage() {
       title: "Websites & Lead Funnels",
       value: "Create a sharper first impression and guide visitors toward calls, quotes, bookings, or purchases.",
       delivery: "Website strategy, page design, conversion copy, forms, booking paths, analytics, and launch support.",
+    },
+    {
+      id: "local-seo",
+      title: "Local SEO & Google Visibility",
+      value: "Help nearby customers discover your business and understand why they should contact you.",
+      delivery: "Search visibility audits, service-page improvements, eligible business-listing support, inquiry measurement and agreed reporting.",
     },
     {
       id: "ai-infrastructure",
@@ -109,6 +116,7 @@ export default function ServicesPage() {
           ))}
         </div>
 
+        <div className="mt-8"><TrackCTA href="/for-growth" event="services_local_seo_click" section="services" placement="local_seo" label="Explore local SEO services" className="font-semibold text-amber-300">Explore local SEO services →</TrackCTA></div>
         <div className="mt-12">
           <TrackCTA
             href="/start"
