@@ -60,19 +60,19 @@ export default function HeroSection() {
             variants={fadeUp}
             className="inline-flex items-center rounded-full border border-amber-300/45 bg-amber-300/12 px-4 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-amber-100"
           >
-            Websites, Automation, And AI Systems
+            Local SEO · Website Design · Automation
           </motion.p>
 
           <motion.h1 variants={fadeUp} className="mt-6 text-4xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">
-            Websites That Build Trust, Capture Leads, And Grow With Your Business
+            Get Found Locally. Build a Website That Earns Trust.
           </motion.h1>
 
           <motion.p variants={fadeUp} className="mx-auto mt-6 max-w-2xl text-lg text-slate-200 sm:text-xl">
-            GhostAI Solutions builds modern websites, intake funnels, automations, and AI-powered systems for businesses that need a sharper digital presence and cleaner operations.
+            Ghost AI Solutions helps Tyler and East Texas businesses improve local search visibility, build credible websites, and make it easier for customers to request a quote. We also build custom automation for teams ready to grow.
           </motion.p>
 
           <motion.p variants={fadeUp} className="mx-auto mt-3 max-w-3xl text-sm uppercase tracking-[0.16em] text-cyan-300/90 sm:text-base">
-            Built for local businesses, founders, operators, and growing teams ready to look more credible online.
+            Built for contractors, service businesses, and growing teams in East Texas and nationwide.
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-9 flex flex-wrap justify-center gap-4">
@@ -110,14 +110,14 @@ export default function HeroSection() {
               View Portfolio
             </TrackCTA>
             <TrackCTA
-              href="/process"
+              href="/for-growth"
               event="hero_view_process"
               section="hero"
               placement="supporting"
-              label="View Process"
+              label="Explore Local SEO"
               className="font-semibold text-slate-200 transition hover:text-white"
             >
-              View Process
+              Explore Local SEO
             </TrackCTA>
           </motion.div>
 
