@@ -9,9 +9,9 @@ import SectionViewTracker from "@/components/SectionViewTracker";
 import TrackCTA from "@/components/TrackCTA";
 
 export const metadata = pageMetadata("/", {
-  title: "Ghost AI Solutions | Websites, Automation, and AI Systems",
+  title: "Ghost AI Solutions | Local SEO & Website Design in Tyler, TX",
   description:
-    "Ghost AI Solutions builds custom websites, lead funnels, workflow automation, and AI systems for businesses that need cleaner operations and measurable growth.",
+    "Ghost AI Solutions helps Tyler and East Texas businesses improve local search visibility, build better websites, and capture qualified inquiries. Custom automation is available when needed.",
 });
 
 const homepageFaqJsonLd = {
@@ -49,7 +49,7 @@ const stageSolutions = [
   {
     title: "Ghost Growth",
     audience: "Flagship / Ongoing Growth",
-    description: "A repeatable improvement cycle for local search visibility, website conversion, lead capture, and performance reporting.",
+    description: "Ongoing local SEO for service businesses: Google search visibility, website conversion, lead capture, and performance reporting.",
     href: "/for-growth",
     cta: "Explore Ghost Growth",
   },
@@ -116,14 +116,14 @@ const engagementExamples = [
 ];
 
 const bestFit = [
-  "Growing businesses with operational complexity and cross-functional workflows",
+  "Local service businesses that want more qualified website inquiries and a stronger search presence",
   "Teams outgrowing spreadsheets or disconnected SaaS tools",
   "Companies pursuing measurable AI transformation and automation",
   "Businesses with repeatable workflows and KPI-driven decision cycles",
 ];
 
 const notIdealFit = [
-  "DIY or low-budget shoppers looking for generic packaged builds",
+  "Businesses seeking instant ranking guarantees or generic, one-size-fits-all websites",
   "Tiny one-off automation requests without strategic business impact",
   "Teams without process ownership or operational maturity",
 ];

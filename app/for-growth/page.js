@@ -3,9 +3,9 @@ import TrackCTA from "@/components/TrackCTA";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata = pageMetadata("/for-growth", {
-  title: "Ghost Growth | Local Visibility & Business Growth - Ghost AI Solutions",
+  title: "Local SEO Services in Tyler, TX | Ghost Growth",
   description:
-    "Explore Ghost Growth: ongoing website visibility, local search, lead capture and performance reporting for local service businesses.",
+    "Local SEO for Tyler and East Texas service businesses: website search optimization, Google Business Profile support, lead capture and performance reporting.",
 });
 
 const growthOutcomes = [
@@ -43,9 +43,9 @@ export default function ForGrowthPage() {
 
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-200">Ghost Growth · Local Business Growth</p>
-          <h1 className="mt-3 text-4xl font-bold tracking-tight text-white sm:text-6xl">Get Found. Turn Interest Into Inquiries.</h1>
+          <h1 className="mt-3 text-4xl font-bold tracking-tight text-white sm:text-6xl">Local SEO for Tyler & East Texas Businesses</h1>
           <p className="mt-5 text-lg text-slate-300">
-            Ghost Growth is designed for local service businesses that want a stronger online presence and a clearer view of how customers find and contact them. Start with an audit to see where your business has the most opportunity.
+            Ghost Growth helps local service businesses improve how customers find them on Google and turn that interest into calls and quote requests. We work with businesses in Tyler and across East Texas, with remote support available nationwide. Start with a website audit to identify the gaps.
           </p>
         </div>
 
@@ -54,8 +54,8 @@ export default function ForGrowthPage() {
           <h2 className="mt-3 text-3xl font-bold text-white">A repeatable monthly improvement cycle</h2>
           <div className="mt-6 grid gap-5 md:grid-cols-2">
             {[
-              ["Find the gaps", "Review your website, search visibility, business listing consistency and inquiry paths to establish a baseline."],
-              ["Prioritize improvements", "Identify the highest-value website and visibility changes, then agree on a realistic scope."],
+              ["Find the gaps", "Review your website, Google Search Console, eligible Google Business Profile, listing consistency and inquiry paths where access allows."],
+              ["Prioritize improvements", "Prioritize service-page titles and content, relevant local searches, business listing accuracy and customer inquiry paths; agree on a realistic scope."],
               ["Implement and monitor", "Work through the agreed improvements using AI-assisted analysis and human oversight."],
               ["Report what matters", "Separate visibility metrics from actual calls, forms and qualified inquiries whenever measurement is available."],
             ].map(([title, description]) => (
