@@ -1,0 +1,133 @@
+{
+  "slug": "2026-12-21-navigating-the-future-of-ai-key-insights-for-growth-pms",
+  "title": "Navigating the Future of AI: Key Insights for Growth PMs",
+  "date": "2026-12-21",
+  "excerpt": "This week, we delve into recent tech developments that impact how businesses should approach AI integration. Discover actionable steps to enhance your operations and stay competitive in a rapidly evolving landscape.",
+  "category": "strategy",
+  "tags": [
+    "AI integration",
+    "business growth",
+    "automation"
+  ],
+  "sections": [
+    {
+      "type": "p",
+      "text": "In a world where businesses are increasingly turning to AI to streamline operations and improve customer engagement, staying abreast of the latest developments is essential. Recent tech stories highlight both the challenges and opportunities presented by AI advancements."
+    },
+    {
+      "type": "h2",
+      "text": "Understanding Local AI Search"
+    },
+    {
+      "type": "p",
+      "text": "The first story discusses how to optimize JSON-LD for local AI search, emphasizing the importance of entity disambiguation. For growth-stage companies, this means ensuring that your business is easily found by conversational AI engines, which are becoming the primary interface for consumers seeking recommendations."
+    },
+    {
+      "type": "h2",
+      "text": "Implications of AI Model Restrictions"
+    },
+    {
+      "type": "p",
+      "text": "Anthropic's decision to restrict Claude from being used for pretraining new AI models raises questions about data privacy and model ownership. For COOs and RevOps leads, this highlights the need to assess how third-party AI tools integrate with your data strategy and what potential restrictions could mean for your operations."
+    },
+    {
+      "type": "h2",
+      "text": "The Importance of Recommendations"
+    },
+    {
+      "type": "p",
+      "text": "The third article details how businesses can position themselves to be recommended by ChatGPT and Google AI. This is crucial for growth PMs who want to leverage AI-driven recommendations to attract new customers."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Optimize your online presence for local searches.",
+        "Engage with your customer base through AI-driven platforms.",
+        "Monitor AI tools' data policies to ensure compliance."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Leveraging AI Tools from GitHub"
+    },
+    {
+      "type": "p",
+      "text": "Several trending GitHub projects offer practical tools for enhancing AI capabilities. For instance, the 'ai-video' project allows you to create engaging video content easily, while 'ai-agents' provides a comparison of AI frameworks."
+    },
+    {
+      "type": "h2",
+      "text": "Actionable Steps for This Week"
+    },
+    {
+      "type": "p",
+      "text": "Here are three actionable steps you can take this week to capitalize on these insights:"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Review your local SEO strategy and optimize for AI-based searches.",
+        "Explore AI tools from GitHub to enhance your content creation processes.",
+        "Assess the data policies of your current AI solutions to ensure compliance and future readiness."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Future-Proofing Your Business"
+    },
+    {
+      "type": "p",
+      "text": "As the landscape of AI continues to evolve, businesses must be proactive in adapting their strategies. This includes understanding how AI recommendations work and ensuring your business is positioned favorably."
+    },
+    {
+      "type": "h2",
+      "text": "Final Thoughts"
+    },
+    {
+      "type": "p",
+      "text": "Staying informed and agile in your approach to AI will be crucial for maintaining a competitive edge. Regularly revisiting your strategies in light of new developments can lead to significant advantages."
+    },
+    {
+      "type": "callout",
+      "text": "This week's takeaway — Prioritize optimizing your online presence for AI search engines and explore new AI tools that can boost efficiency and growth."
+    }
+  ],
+  "sources": [
+    {
+      "title": "How to Ship Zero-CLS VideoObject + Organization Entity Disambiguation JSON-LD for Local AI Search (2026 Blueprint)",
+      "url": "https://dev.to/justincartergeo/how-to-ship-zero-cls-videoobject-organization-entity-disambiguation-json-ld-for-local-ai-search-adh",
+      "source": "Dev.to",
+      "relevanceScore": 12
+    },
+    {
+      "title": "Anthropic to block Claude from being used to pretrain new AI models",
+      "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+      "source": "HackerNews",
+      "relevanceScore": 9
+    },
+    {
+      "title": "How to Get Your Business Recommended by ChatGPT and Google AI in 2027",
+      "url": "https://dev.to/kanejessica/how-to-get-your-business-recommended-by-chatgpt-and-google-ai-in-2027-21nj",
+      "source": "Dev.to",
+      "relevanceScore": 9
+    },
+    {
+      "title": "khang99kl/ai-video",
+      "url": "https://github.com/khang99kl/ai-video",
+      "source": "GitHub Trending",
+      "relevanceScore": 8
+    },
+    {
+      "title": "yyexee/ai-agents",
+      "url": "https://github.com/yyexee/ai-agents",
+      "source": "GitHub Trending",
+      "relevanceScore": 8
+    },
+    {
+      "title": "bharinosha/ai-image",
+      "url": "https://github.com/bharinosha/ai-image",
+      "source": "GitHub Trending",
+      "relevanceScore": 7
+    }
+  ],
+  "auto": true
+}
