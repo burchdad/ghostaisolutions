@@ -7,21 +7,26 @@ import SiteChrome from "@/components/SiteChrome";
 import UTMTracker from "@/components/UTMTracker";
 import { SITE_ORIGIN } from "@/lib/seo.mjs";
 import { siteConfig } from "@/lib/siteConfig";
-import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 
 const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 const bingSiteVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
 
-const displayFont = Space_Grotesk({
-  subsets: ["latin"],
+// Avoid an external font fetch during production builds.
+const displayFont = localFont({
+  src: "./fonts/SpaceGrotesk.ttf",
   variable: "--font-display",
-  weight: ["500", "700"],
+  weight: "500 700",
+  style: "normal",
+  display: "swap",
 });
 
-const bodyFont = Plus_Jakarta_Sans({
-  subsets: ["latin"],
+const bodyFont = localFont({
+  src: "./fonts/PlusJakartaSans.ttf",
   variable: "--font-body",
-  weight: ["400", "500", "600", "700", "800"],
+  weight: "400 800",
+  style: "normal",
+  display: "swap",
 });
 
 export const metadata = {
